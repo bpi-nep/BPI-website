@@ -5,8 +5,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>B Polytechnic Institute Pvt. Ltd. — Dhangadhi, Kailali</title>
-  <meta name="description" id="metaDesc" content="B Polytechnic Institute (BPI) — CTEVT-affiliated vocational training institute in Dhangadhi, Kailali and Kathmandu. TVET courses, career counselling, and skill development since 2008." />
-  <meta name="keywords" id="metaKw" content="vocational training Nepal, CTEVT courses, BPI Dhangadhi, skill development, career counselling" />
+  <meta name="description" id="metaDesc" content="B Polytechnic Institute (BPI) Nepal — CTEVT-affiliated vocational training in Dhangadhi & Kathmandu since 2008, plus BPI Digital: TeenX, the Life Operating System for teenagers aged 13–19 (coming soon)." />
+  <meta name="keywords" id="metaKw" content="vocational training Nepal, CTEVT courses, BPI Dhangadhi, skill development, career counselling, TeenX by BPI, teenager app Nepal, BPI Digital" />
+  <link rel="canonical" href="https://bpinepal.com.np/" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BPI Nepal" />
+  <meta property="og:title" content="B Polytechnic Institute (BPI) Nepal — Skills, Careers & TeenX" />
+  <meta property="og:description" content="CTEVT-affiliated vocational training since 2008 — and TeenX by BPI, the Life Operating System for teenagers aged 13–19. Coming soon." />
+  <meta property="og:url" content="https://bpinepal.com.np/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="BPI Nepal — Skills, Careers & TeenX" />
+  <meta name="twitter:description" content="Vocational training, career counselling and TeenX for ages 13–19. Dhangadhi & Kathmandu." />
   <link rel="icon" id="favicon" href="" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
@@ -2808,7 +2818,37 @@
       .article-body { padding: 24px 20px 28px; }
       .article-cover { height:200px; }
     }
-  </style>
+  
+/* ── TEENX POLISH v2 ── */
+#bpi-digital .tx-eye{color:#C92A24}
+#bpi-digital .tx-btn,#bpi-digital .tx-btn2{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+#bpi-digital .tx-btn{box-shadow:0 14px 30px rgba(244,74,67,.28)}
+#bpi-digital .tx-btn:hover{transform:translateY(-2px)}
+#bpi-digital .tx-btn2:hover{background:#1D2433;color:#fff;transform:translateY(-2px)}
+#bpi-digital a:focus-visible,#bpi-digital button:focus-visible,#bpi-digital summary:focus-visible{outline:3px solid #5D7EF9;outline-offset:3px;border-radius:8px}
+#bpi-digital .tx-mod,#bpi-digital .tx-plan{transition:transform .2s ease,box-shadow .2s ease}
+#bpi-digital .tx-mod:hover,#bpi-digital .tx-plan:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(60,30,10,.14)}
+#bpi-digital .tx-plan.hot:hover{transform:translateY(-14px)}
+#bpi-digital .tx-res a{transition:transform .2s ease}
+#bpi-digital .tx-res a:hover{transform:translateY(-4px)}
+#bpi-digital .tx-faq{margin-top:34px;display:grid;gap:12px;max-width:860px}
+#bpi-digital .tx-faq details{background:#fff;border:1px solid #F1E4D2;border-radius:16px;padding:18px 22px}
+#bpi-digital .tx-faq summary{font-weight:800;color:#1D2433;cursor:pointer;font-size:1rem}
+#bpi-digital .tx-faq p{margin:10px 0 2px;color:#5C4A3A;line-height:1.65;font-size:.94rem}
+#bpi-digital .tx-final{margin-top:76px;border-radius:28px;padding:56px 44px;color:#fff;background:linear-gradient(120deg,#C92A24 0%,#F44A43 46%,#5D7EF9 115%);text-align:center;box-shadow:0 30px 60px rgba(201,42,36,.28)}
+#bpi-digital .tx-final h3{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;margin:0 0 14px}
+#bpi-digital .tx-final p{max-width:620px;margin:0 auto;line-height:1.7;color:rgba(255,255,255,.94)}
+#bpi-digital .tx-final .tx-cta{justify-content:center}
+#bpi-digital .tx-final .tx-btn{background:#fff;color:#C92A24;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+#bpi-digital .tx-final .tx-btn:hover{background:#FFF8EE}
+#bpi-digital .tx-final .tx-btn2{border-color:#fff;color:#fff}
+#bpi-digital .tx-final .tx-btn2:hover{background:#fff;color:#1D2433}
+#bpi-digital .tx-final small{display:block;margin-top:20px;color:rgba(255,255,255,.92);font-weight:600}
+#bpi-digital .tx-final small a{color:#fff}
+@media(max-width:560px){#bpi-digital{padding:64px 0 60px}#bpi-digital .tx-final{padding:40px 22px}#bpi-digital .tx-stage{min-height:430px}#bpi-digital .tx-phone{width:148px}#bpi-digital .tx-cta .tx-btn,#bpi-digital .tx-cta .tx-btn2{width:100%}}
+@media(prefers-reduced-motion:reduce){#bpi-digital *,#bpi-digital *::before,#bpi-digital *::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+    </style>
 </head>
 
 <body>
@@ -3602,7 +3642,7 @@
   <!-- APPLY MODAL -->
   <div class="modal-ov" id="applyModal">
     <div class="modal" onclick="event.stopPropagation()">
-      <h3>Apply Now</h3>
+      <h3 id="applyTitle">Apply Now</h3>
       <p class="sub-line" id="applyFor">तपाईंको विवरण भर्नुहोस् — BPI ले तुरुन्त सम्पर्क गर्नेछ।</p>
       <div class="fg"><label>पुरा नाम *</label><input id="aName" placeholder="यहाँ आफ्नो पुरा नाम लेख्नुहोस्..." />
       </div>
@@ -3995,6 +4035,7 @@
 
     // ── APPLY MODAL ───────────────────────────────
     function openApply(name) {
+      var _at=document.getElementById('applyTitle'); if(_at){_at.textContent=(name&&name.indexOf('TeenX')===0)?'TeenX — Early Access':'Apply Now';}
       document.getElementById('applyFor').textContent = name ? 'Applying for: ' + name : 'Fill in your details — BPI will contact you shortly.';
       document.getElementById('applyModal').classList.add('on');
       document.body.style.overflow = 'hidden';
