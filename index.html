@@ -680,13 +680,14 @@
       color: var(--muted);
     }
 
-    .nav-item:hover .nav-link .chevron {
+    .nav-item:hover .nav-link .chevron,
+    .nav-item.open .nav-link .chevron {
       transform: rotate(180deg);
     }
 
     .drop {
       position: absolute;
-      top: calc(100% + 10px);
+      top: calc(100% + 4px);
       left: 0;
       background: var(--white);
       border: 1px solid var(--border);
@@ -701,7 +702,9 @@
       z-index: 100;
     }
 
-    .nav-item:hover .drop {
+    .nav-item:hover .drop,
+    .nav-item.open .drop,
+    .nav-item:focus-within .drop {
       opacity: 1;
       pointer-events: all;
       transform: translateY(0) scale(1);
@@ -748,6 +751,8 @@
       margin: 5px 0;
     }
 
+    .mobile-teenx{display:none;}
+    @media(max-width:768px){.hdr-cta .btn-ghost{display:none;}.mobile-teenx{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#F44A43;color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap;}}
     .hdr-cta {
       display: flex;
       gap: 10px;
@@ -2894,7 +2899,7 @@
         </div>
         <div class="nav-item"><button class="nav-link" onclick="scrollTo('rojgaar')">BPI–Rojgaar</button></div>
         <div class="nav-item">
-          <button class="nav-link" onclick="scrollTo('bpi-digital')">
+          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleDrop(this,event)">
             BPI Digital
             <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
               <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -2913,6 +2918,7 @@
         </div>
       </nav>
 
+      <a class="mobile-teenx" href="teenx.html">TeenX →</a>
       <div class="hdr-cta">
         <a id="hdrCallBtn" href="tel:+9779868558730" class="btn-ghost">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -4235,6 +4241,11 @@
       initReveal(); initNotifications();
       slideTimer = setInterval(() => showSlide(curSlide + 1), 5500);
     });
+  </script>
+<script>
+    function toggleDrop(btn,e){if(e)e.preventDefault();var item=btn.closest('.nav-item');var was=item.classList.contains('open');document.querySelectorAll('.nav-item.open').forEach(function(n){n.classList.remove('open');var b=n.querySelector('.nav-link');if(b)b.setAttribute('aria-expanded','false');});if(!was){item.classList.add('open');btn.setAttribute('aria-expanded','true');}}
+    document.addEventListener('click',function(e){if(!e.target.closest('.nav-item')){document.querySelectorAll('.nav-item.open').forEach(function(n){n.classList.remove('open');var b=n.querySelector('.nav-link');if(b)b.setAttribute('aria-expanded','false');});}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-item.open').forEach(function(n){n.classList.remove('open');});}});
   </script>
 </body>
 
