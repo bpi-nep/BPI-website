@@ -2877,6 +2877,14 @@
     .s-dot { position: relative; }
     .s-dot::after { content: ''; position: absolute; inset: -16px -5px; }
     .ft-links a { display: inline-block; padding: 5px 0; }
+    .trade-areas{margin-top:44px;background:var(--cream);border:1px solid var(--border);border-radius:18px;padding:32px}
+    .trade-areas h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--ink);margin-bottom:6px}
+    .trade-areas>p{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+    .trade-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .trade-grid h4{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px}
+    .trade-grid p{font-size:.9rem;line-height:1.8;color:var(--text)}
+    @media(max-width:900px){.trade-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.trade-grid{grid-template-columns:1fr}.trade-areas{padding:24px}}
     .past-partners { margin-top: 28px; }
     .past-partners h4 { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 12px; }
     .courses-empty { grid-column: 1 / -1; background: var(--cream); border: 1px dashed var(--warm); border-radius: 16px; padding: 36px 28px; text-align: center; }
@@ -3062,7 +3070,7 @@
   <div class="stats">
     <div class="stats-grid" id="statsGrid">
       <div class="stat reveal stagger-1">
-        <div class="stat-n" data-count="15">15+</div>
+        <div class="stat-n" data-count="17">17+</div>
         <div class="stat-l">Years of TVET Excellence</div>
       </div>
       <div class="stat reveal stagger-2">
@@ -3074,8 +3082,8 @@
         <div class="stat-l">Training Events Delivered</div>
       </div>
       <div class="stat reveal stagger-4">
-        <div class="stat-n">6</div>
-        <div class="stat-l">CTEVT Trade Sectors</div>
+        <div class="stat-n" data-count="28">28+</div>
+        <div class="stat-l">CTEVT Training Streams</div>
       </div>
     </div>
   </div>
@@ -3211,14 +3219,14 @@
             <h3
               style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--ink);margin-bottom:16px;">
               Our Trusted Partners</h3>
-            <p style="font-size:.95rem;line-height:1.8;color:var(--text);margin-bottom:28px;">Over 15 years, BPI has
+            <p style="font-size:.95rem;line-height:1.8;color:var(--text);margin-bottom:28px;">Over 17 years, BPI has
               worked in partnership with leading national and international organisations — delivering CTEVT-certified
               vocational training, research, workforce development, and career guidance across Kailali, Kanchanpur,
               Doti, Achham, and Kathmandu.</p>
             <div class="partners-wrap" id="partnersList"><span class="p-chip">International Labour Organisation (ILO)</span></div>
             <div class="past-partners" id="pastPartners">
               <h4>Organisations BPI has worked with over the years</h4>
-              <div class="partners-wrap"><span class="p-chip">Alliance Nepal</span><span class="p-chip">SEBAC Nepal</span><span class="p-chip">Practical Action</span><span class="p-chip">Helvetas / Employment Fund</span><span class="p-chip">Good Neighbors</span><span class="p-chip">CTEVT</span><span class="p-chip">Dhangadhi Sub-Metropolitan City</span><span class="p-chip">Tikapur Municipality</span><span class="p-chip">Bannigadhi Jayagadh Rural Municipality</span></div>
+              <div class="partners-wrap"><span class="p-chip">Alliance Nepal</span><span class="p-chip">SEBAC Nepal</span><span class="p-chip">Practical Action</span><span class="p-chip">Helvetas / Employment Fund</span><span class="p-chip">Good Neighbors</span><span class="p-chip">CTEVT</span><span class="p-chip">Dhangadhi Sub-Metropolitan City</span><span class="p-chip">Tikapur Municipality</span><span class="p-chip">Bannigadhi Jayagadh Rural Municipality</span><span class="p-chip">DDC Kailali</span><span class="p-chip">CTEVT Province 7 (Sudurpashchim)</span><span class="p-chip">Recruitment &amp; GCC Placement Network</span></div>
             </div>
           </div>
           <div class="reveal" style="background:var(--stone);border-radius:18px;padding:36px;">
@@ -3359,7 +3367,17 @@
         </div>
       </div>
       </div>
-    </div>
+
+      <div class="trade-areas reveal" aria-label="CTEVT trade areas">
+        <h3>28+ CTEVT training streams</h3>
+        <p>From our company profile — contact BPI for the next session, fees and admission.</p>
+        <div class="trade-grid">
+          <div><h4>Construction</h4><p>Mason · Painter · Marble Fitter · Plumber · Carpentry</p></div>
+          <div><h4>Technical</h4><p>Electrician · Mobile Repair · Motor Rewind · AC Repair · Furniture Maker</p></div>
+          <div><h4>Hospitality &amp; Care</h4><p>Cook · Fast Food / Indian Cook · Waiter · Housekeeping · Sushi Chef · Caregiver · Kitchen Helper</p></div>
+          <div><h4>Beauty &amp; Tailoring</h4><p>Tailoring / Boutique · Dress Making · Beauty &amp; Wellness</p></div>
+        </div>
+      </div>    </div>
   </section>
 
   <!-- ROJGAAR -->
@@ -3805,7 +3823,12 @@
         { yr: "2008", title: "BPI Established", desc: "Registered as a private firm by the Office of Small and Cottage Industries, Kailali." }
       ],
       services: [
-        { ico: "M22 10v6M2 10l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5", title: "Technical & Vocational Training", desc: "CTEVT-certified courses across Construction, Hospitality, Electrical, Tailoring, Agriculture, Mobile Repair, and Mechanical." }
+        { title: "Technical & Vocational Education (TVET)", desc: "CTEVT Level 1 & 2 training across 28+ streams — construction, technical, hospitality, beauty and tailoring." },
+        { title: "Career Counselling & Rojgar Clinic", desc: "Free, honest career guidance and job-resource support through BPI Rojgaar." },
+        { title: "Enterprise Development", desc: "Support for trainees and local entrepreneurs to start and grow small enterprises." },
+        { title: "Social Mobilization", desc: "Community outreach with a focus on marginalized communities and female-majority enrolment." },
+        { title: "Research, Monitoring & Evaluation", desc: "Research and M&E for training and workforce programmes." },
+        { title: "Workforce Advisory", desc: "Workforce planning and advisory for employers and development partners." }
       ],
       partners: ["International Labour Organisation (ILO)"],
       gallery: [],
@@ -3834,10 +3857,10 @@
         hours: "Sunday–Friday, 9AM–5PM"
       },
       stats: [
-        {n:'15+', l:'Years of TVET Excellence'},
+        {n:'17+', l:'Years of TVET Excellence'},
         {n:'1,500+', l:'Trainees Skilled Since 2008'},
         {n:'100+', l:'Training Events Delivered'},
-        {n:'6', l:'CTEVT Trade Sectors'}
+        {n:'28+', l:'CTEVT Training Streams'}
       ],
       blog: [],
       notifications: []
@@ -3963,7 +3986,7 @@
     function renderServices() {
       const d = D(); const el = document.getElementById('svcGrid');
       if (!el) return;
-      el.innerHTML = (d.services || []).map(s => `<div class="svc-card"><div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${s.ico || 'M12 2L2 7l10 5 10-5-10-5z'}"/></svg></div><h4>${s.title}</h4><p>${s.desc}</p></div>`).join('');
+      el.innerHTML = ((d.services && d.services.length >= 6) ? d.services : DEFAULTS.services).map(s => `<div class="svc-card"><div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${s.ico || 'M12 2L2 7l10 5 10-5-10-5z'}"/></svg></div><h4>${s.title}</h4><p>${s.desc}</p></div>`).join('');
     }
 
     // ── RENDER PARTNERS ───────────────────────────
@@ -4333,7 +4356,7 @@
 
     // ── STATS ───────────────────────────────────────
     function renderStats() {
-      const stats = D().stats || DEFAULTS.stats;
+      const stats = DEFAULTS.stats; // company-profile figures
       const el = document.getElementById('statsGrid');
       if (!el) return;
       // Parse number for data-count animation
