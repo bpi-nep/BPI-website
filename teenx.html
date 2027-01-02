@@ -3738,7 +3738,7 @@
     const statsObs = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting) { animateCounters(); statsObs.disconnect(); }
     }, { threshold: .3 });
-    statsObs.observe(document.querySelector('.stats'));
+    const _statsEl=document.querySelector('.stats'); if(_statsEl) statsObs.observe(_statsEl);
 
     // ── APPLY MODAL ───────────────────────────────
     function openApply(name) {
@@ -3945,7 +3945,7 @@
       const p = posts[i];
       if (!p) return;
       const dateStr = p.publishDate ? new Date(p.publishDate).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}) : '';
-      document.getElementById('articleCoverWrap').innerHTML = p.coverImg ? `<img class="article-cover" src="${p.coverImg}" alt="${p.title}"/>` : `<div class="article-cover-ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>`;
+      document.getElementById('articleCoverWrap').innerHTML = p.coverImg ? `<img loading="lazy" decoding="async" class="article-cover" src="${p.coverImg}" alt="${p.title}"/>` : `<div class="article-cover-ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>`;
       document.getElementById('articleMeta').textContent = `${dateStr}${p.author ? ' · ' + p.author : ''}`;
       document.getElementById('articleTitle').textContent = p.title;
       document.getElementById('articleContent').innerHTML = p.content || '';

@@ -56,7 +56,7 @@
       --warm: #E8E0D4;
       --ink: #1A1208;
       --text: #3A3028;
-      --muted: #8A7E72;
+      --muted: #6B5D4F;
       --border: rgba(107, 18, 18, 0.1);
     }
 
@@ -2882,6 +2882,25 @@
     .courses-empty { grid-column: 1 / -1; background: var(--cream); border: 1px dashed var(--warm); border-radius: 16px; padding: 36px 28px; text-align: center; }
     .courses-empty h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--ink); margin-bottom: 8px; }
     .courses-empty p { font-size: .9rem; color: var(--muted); line-height: 1.7; max-width: 560px; margin: 0 auto 18px; }
+
+    /* ── AWARD POLISH 2027-01-02: tokens, motion, conversion, a11y ── */
+    :root{--fs-hero:clamp(2.4rem,6vw,4.6rem);--fs-h2:clamp(1.9rem,4vw,3rem);--fs-body:1rem;--sp-section:clamp(64px,9vw,110px);--radius:18px}
+    body{font-size:var(--fs-body);line-height:1.65;text-rendering:optimizeLegibility}
+    .sec-title{font-size:var(--fs-h2);line-height:1.12;letter-spacing:-.01em}
+    section{scroll-margin-top:96px}
+    .ft-links a,.ft a{color:#D8DEE9}
+    .ft-links a:hover{color:#fff}
+    .mobile-action-bar{display:none}
+    @media(max-width:760px){
+      body{padding-bottom:68px}
+      .mobile-action-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:1200;background:#0D1F3C;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom)}
+      .mobile-action-bar a,.mobile-action-bar button{min-height:56px;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;background:none;border:0;border-right:1px solid rgba(255,255,255,.16);cursor:pointer;font-family:inherit}
+      .mobile-action-bar .mab-apply{background:var(--gold);color:#1A1208;border-right:0}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+      html{scroll-behavior:auto!important}
+    }
     </style>
 </head>
 
@@ -3087,28 +3106,28 @@
           skills दिने — 2008 देखि आजसम्म।</p>
       </div>
 
-      <div class="tabs" id="aboutTabs">
-        <button class="tab on" onclick="switchTab('about-bpi',this)">
+      <div class="tabs" id="aboutTabs" role="tablist" aria-label="About BPI">
+        <button class="tab on" role="tab" aria-selected="true" aria-controls="panel-about-bpi" id="tab-about-bpi" onclick="switchTab('about-bpi',this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
             <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
           About BPI
         </button>
-        <button class="tab" onclick="switchTab('history',this)">
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-history" id="tab-history" onclick="switchTab('history',this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
           </svg>
           History
         </button>
-        <button class="tab" onclick="switchTab('services',this)">
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-services" id="tab-services" onclick="switchTab('services',this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
           Our Services
         </button>
-        <button class="tab" onclick="switchTab('partners',this)">
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-partners" id="tab-partners" onclick="switchTab('partners',this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
             <circle cx="9" cy="7" r="4" />
@@ -3116,7 +3135,7 @@
           </svg>
           Partners
         </button>
-        <button class="tab" onclick="switchTab('gallery',this)">
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-gallery" id="tab-gallery" onclick="switchTab('gallery',this)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <circle cx="8.5" cy="8.5" r="1.5" />
@@ -3127,7 +3146,7 @@
       </div>
 
       <!-- About BPI panel -->
-      <div class="panel on" id="panel-about-bpi">
+      <div class="panel on" id="panel-about-bpi" role="tabpanel" aria-labelledby="tab-about-bpi">
         <div class="about-grid">
           <div class="about-copy reveal-left">
             <h3 id="abTitle">B Polytechnic Institute Pvt. Ltd.</h3>
@@ -3155,7 +3174,7 @@
       </div>
 
       <!-- History panel -->
-      <div class="panel" id="panel-history">
+      <div class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history">
         <div class="about-grid">
           <div class="timeline reveal-left">
             <div class="tl-line" id="historyList">
@@ -3181,12 +3200,12 @@
       </div>
 
       <!-- Services panel -->
-      <div class="panel" id="panel-services">
+      <div class="panel" id="panel-services" role="tabpanel" aria-labelledby="tab-services">
         <div class="svc-grid" id="svcGrid"></div>
       </div>
 
       <!-- Partners panel -->
-      <div class="panel" id="panel-partners">
+      <div class="panel" id="panel-partners" role="tabpanel" aria-labelledby="tab-partners">
         <div class="about-grid">
           <div class="reveal-left">
             <h3
@@ -3264,7 +3283,7 @@
       </div>
 
       <!-- Gallery panel -->
-      <div class="panel" id="panel-gallery">
+      <div class="panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery">
         <div class="gal-grid" id="galGrid"></div>
       </div>
     </div>
@@ -3362,7 +3381,7 @@
             A BPI Initiative
           </div>
           <div id="rjLogoBox" style="margin-top:12px;margin-bottom:8px;display:none;">
-            <img id="rjLogo" src="" alt="BPI-Rojgaar Logo" style="max-height:60px;object-fit:contain;" />
+            <img loading="lazy" decoding="async" id="rjLogo" src="" alt="BPI-Rojgaar Logo" style="max-height:60px;object-fit:contain;" />
           </div>
           <h2 id="rjH">BPI–Rojgaar</h2>
           <div class="roj-nep" id="rjNep">रोजगार क्लिनिक — सीप भएकाहरूको लागि निःशुल्क करियर मार्गदर्शन।</div>
@@ -3907,13 +3926,13 @@
       }
       document.querySelectorAll('.s-dot').forEach((d, i) => d.classList.toggle('on', i === n));
     }
-    function gotoSlide(n) { showSlide(n); clearInterval(slideTimer); slideTimer = setInterval(() => showSlide(curSlide + 1), 5500); }
+    function gotoSlide(n) { showSlide(n); clearInterval(slideTimer); slideTimer = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : setInterval(() => showSlide(curSlide + 1), 8000); }
 
     // ── ABOUT TABS ────────────────────────────────
     function switchTab(id, btn) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+      document.querySelectorAll('.tab').forEach(t => { t.classList.remove('on'); t.setAttribute('aria-selected','false'); });
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
-      if (btn) btn.classList.add('on');
+      if (btn) { btn.classList.add('on'); btn.setAttribute('aria-selected','true'); }
       const p = document.getElementById('panel-' + id);
       if (p) { p.classList.add('on'); }
       if (id === 'history') renderHistory();
@@ -4130,7 +4149,7 @@
     function filterCourses(f, btn) {
       renderCourses(f);
       document.querySelectorAll('.flt').forEach(b => b.classList.remove('on'));
-      if (btn) btn.classList.add('on');
+      if (btn) { btn.classList.add('on'); btn.setAttribute('aria-selected','true'); }
       scrollTo('courses');
     }
 
@@ -4214,9 +4233,9 @@
 
     // ── NOTIFICATIONS ─────────────────────────────
     const NOTIF_DEFAULTS = [
-      { id: 'n1', type: 'training', badge: 'New Training', title: 'Building Electrician — New Batch Starting', body: 'CTEVT-certified course. 45-day programme. Limited seats available for the upcoming batch in Dhangadhi.', link: 'View Course', delay: 2000, duration: 9000 },
-      { id: 'n2', type: 'promo', badge: 'Free Offer', title: 'Free Career Counselling — BPI Rojgaar', body: 'Not sure about your career path? Book a free 30-minute session with BPI counsellors. No pressure.', link: 'Book Now', delay: 12000, duration: 9000 },
-      { id: 'n3', type: 'announcement', badge: 'Announcement', title: 'New Session Open for Admission', body: 'BPI is now accepting applications for multiple vocational programmes. Contact us or walk in.', link: 'Apply Now', delay: 24000, duration: 8000 }
+      { id: 'n1', type: 'training', badge: 'New Training', title: 'Building Electrician — New Batch Starting', body: 'CTEVT-certified course. 45-day programme. Limited seats available for the upcoming batch in Dhangadhi.', link: 'View Course', delay: 45000, duration: 9000 },
+      { id: 'n2', type: 'promo', badge: 'Free Offer', title: 'Free Career Counselling — BPI Rojgaar', body: 'Not sure about your career path? Book a free 30-minute session with BPI counsellors. No pressure.', link: 'Book Now', delay: 90000, duration: 9000 },
+      { id: 'n3', type: 'announcement', badge: 'Announcement', title: 'New Session Open for Admission', body: 'BPI is now accepting applications for multiple vocational programmes. Contact us or walk in.', link: 'Apply Now', delay: 150000, duration: 8000 }
     ];
 
     function getNotifsData() { return D().notifications && D().notifications.length ? D().notifications : NOTIF_DEFAULTS; }
@@ -4275,7 +4294,9 @@
     }
 
     function initNotifications() {
-      const notifs = getNotifsData();
+      if (sessionStorage.getItem('bpiNotifSeen')) return;
+      sessionStorage.setItem('bpiNotifSeen','1');
+      const notifs = getNotifsData().slice(0,1);
       notifs.forEach(n => {
         setTimeout(() => showNotif(n), n.delay || 2000);
       });
@@ -4366,7 +4387,7 @@
       const p = posts[i];
       if (!p) return;
       const dateStr = p.publishDate ? new Date(p.publishDate).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}) : '';
-      document.getElementById('articleCoverWrap').innerHTML = p.coverImg ? `<img class="article-cover" src="${p.coverImg}" alt="${p.title}"/>` : `<div class="article-cover-ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>`;
+      document.getElementById('articleCoverWrap').innerHTML = p.coverImg ? `<img loading="lazy" decoding="async" class="article-cover" src="${p.coverImg}" alt="${p.title}"/>` : `<div class="article-cover-ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>`;
       document.getElementById('articleMeta').textContent = `${dateStr}${p.author ? ' · ' + p.author : ''}`;
       document.getElementById('articleTitle').textContent = p.title;
       document.getElementById('articleContent').innerHTML = p.content || '';
@@ -4406,7 +4427,17 @@
       await loadDynamicData();
       renderBranding(); loadAnn(); renderHero(); renderStats(); renderAbout(); renderCourseHeader(); renderHistory(); renderServices(); renderPartners(); renderGallery(); renderCourses(); renderRojgaar(); renderBlog(); renderContact();
       initReveal(); initNotifications();
-      slideTimer = setInterval(() => showSlide(curSlide + 1), 5500);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        slideTimer = setInterval(() => showSlide(curSlide + 1), 8000);
+        const heroEl = document.querySelector('.hero') || document.body;
+        const pauseHero = () => clearInterval(slideTimer);
+        const resumeHero = () => { clearInterval(slideTimer); slideTimer = setInterval(() => showSlide(curSlide + 1), 8000); };
+        heroEl.addEventListener('mouseenter', pauseHero);
+        heroEl.addEventListener('mouseleave', resumeHero);
+        heroEl.addEventListener('touchstart', pauseHero, {passive:true});
+        heroEl.addEventListener('focusin', pauseHero);
+        heroEl.addEventListener('focusout', resumeHero);
+      }
     });
   </script>
 <script>
@@ -4414,6 +4445,11 @@
     document.addEventListener('click',function(e){if(!e.target.closest('.nav-item')){document.querySelectorAll('.nav-item.open').forEach(function(n){n.classList.remove('open');var b=n.querySelector('.nav-link');if(b)b.setAttribute('aria-expanded','false');});}});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-item.open').forEach(function(n){n.classList.remove('open');});}});
   </script>
+  <nav class="mobile-action-bar" aria-label="Quick actions">
+    <a href="tel:+9779868558730">Call</a>
+    <a href="https://wa.me/9779868558730?text=Namaste%20BPI%2C%20I%20want%20course%20information." target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="mab-apply" onclick="openApply('General Admission')">Apply Now</button>
+  </nav>
 </body>
 
 </html>
